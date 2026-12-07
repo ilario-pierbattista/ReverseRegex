@@ -1,4 +1,4 @@
-# Run the project inside Docker with any supported PHP version (8.1 - 8.5).
+# Run the project inside Docker with any supported PHP version (8.1 - 8.6).
 #
 #   make test                  # tests on the default version (8.1)
 #   make test PHP=8.4          # tests on PHP 8.4
@@ -6,7 +6,7 @@
 #   make test-php-8.3          # tests on PHP 8.3
 #   make run-php-8.5           # interactive shell in a PHP 8.5 container
 
-PHP_VERSIONS := 8.1 8.2 8.3 8.4 8.5
+PHP_VERSIONS := 8.1 8.2 8.3 8.4 8.5 8.6
 PHP ?= 8.1
 DK = docker compose run --rm --remove-orphans php$(subst .,,$(PHP))
 
