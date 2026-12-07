@@ -13,7 +13,7 @@ PHP library (`ilario-pierbattista/reverse-regex`) that generates random strings 
 
 ## Requirements
 
-- PHP `^8.1` (CI tests 8.1 and 8.5; the versions in between are expected to behave the same). Do not use syntax or APIs newer than 8.1.
+- PHP `^8.1` (CI tests 8.1 and 8.6; the versions in between are expected to behave the same). Do not use syntax or APIs newer than 8.1.
 - Docker is optional: the `Makefile` wraps commands in `docker compose` (PHP 8.1 image).
 
 ## Commands
@@ -31,11 +31,12 @@ Run directly with a local PHP, or via `make <target>` (Docker):
 
 ## Testing on multiple PHP versions (Docker)
 
-The `Makefile` runs every command in a container for any PHP 8.1–8.5 (`php81`…`php85` services in `docker-compose.yaml`):
+The `Makefile` runs every command in a container for any PHP 8.1–8.6 (`php81`…`php86` services in `docker-compose.yaml`):
 
 - `make test PHP=8.5` (also `cs-check`, `phpstan`, `setup`, `shell`); default is 8.1.
-- `make test-php-8.5`, `make test-all` (tests on all five versions).
-- `make setup PHP=8.x` first if `vendor/` is missing. All versions share the same `vendor/`.
+- `make test-php-8.5`, `make test-all` (tests on all six versions).
+- `make setup PHP=8.x` first if `vendor/` is missing.
+- All versions share the same `vendor/` and `composer.lock`. When switching PHP version, delete both and reinstall before running anything: `rm -rf vendor composer.lock && make setup PHP=8.x` (both are untracked). Dependencies resolved for one version may not install or run on another. `make test` and `make test-all` are not enough: their `composer install` reuses the existing lock without resolving again.
 - Docker Hub may answer `429`: set `PHP_REGISTRY=mirror.gcr.io/library/` (e.g. `PHP_REGISTRY=mirror.gcr.io/library/ make test-php-8.5`).
 
 Cloud-sandbox caveats (checked on 2026-10-10):

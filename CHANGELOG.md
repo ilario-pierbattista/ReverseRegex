@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Internal
+- CI: the test matrix now covers PHP 8.1 and 8.6, and coverage runs on 8.6 (8.6 replaces 8.5)
+- Docker/Makefile: PHP 8.6 available for local runs (e.g. `make test PHP=8.6`)
 
 ## [0.8.0] - 2026-10-11
 ### Changed

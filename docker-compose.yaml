@@ -34,3 +34,9 @@ services:
       <<: *build
       args:
         - BASE=${PHP_REGISTRY:-}php:8.5-cli-alpine
+  php86:
+    <<: *common
+    build:
+      <<: *build
+      args:
+        - BASE=${PHP_REGISTRY:-}php:8.6-cli-alpine
