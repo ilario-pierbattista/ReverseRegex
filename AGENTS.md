@@ -13,7 +13,7 @@ PHP library (`ilario-pierbattista/reverse-regex`) that generates random strings 
 
 ## Requirements
 
-- PHP `^8.1` (CI tests 8.1 and 8.5; the versions in between are expected to behave the same). Do not use syntax or APIs newer than 8.1.
+- PHP `^8.1` (CI tests 8.1, 8.5 and 8.6; the versions between 8.1 and 8.5 are expected to behave the same). Do not use syntax or APIs newer than 8.1.
 - Docker is optional: the `Makefile` wraps commands in `docker compose` (PHP 8.1 image).
 
 ## Commands
