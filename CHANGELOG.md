@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Internal
-- CI: the test matrix now covers PHP 8.1 and 8.6 (8.6 replaces 8.5)
+- CI: the test matrix now covers PHP 8.1 and 8.6, and coverage runs on 8.6 (8.6 replaces 8.5)
 - Docker/Makefile: PHP 8.6 available for local runs (e.g. `make test PHP=8.6`)
 
 ## [0.8.0] - 2026-10-11
