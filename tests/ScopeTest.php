@@ -60,7 +60,7 @@ class ScopeTest extends TestCase
         $scope = new Scope('scope1');
         $this->assertFalse($scope->usingAlternatingStrategy());
 
-        $scope->useAlternatingStrategy(true);
+        $scope->useAlternatingStrategy();
         $this->assertTrue($scope->usingAlternatingStrategy());
     }
 

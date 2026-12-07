@@ -25,7 +25,7 @@ class UnicodeTest extends TestCase
         $this->expectException(RegexException::class);
         $this->expectExceptionMessage('Property \p (Unicode Property) not supported use \x to specify unicode character or range');
 
-        $parser->parse($scope, $scope, $lexer);
+        $parser->parse(new LiteralScope(), $scope, $lexer);
     }
 
     public function testErrorNoOpeningBrace(): void
@@ -40,7 +40,7 @@ class UnicodeTest extends TestCase
         $this->expectException(RegexException::class);
         $this->expectExceptionMessage('Expecting character { after \X none found');
 
-        $parser->parse($scope, $scope, $lexer);
+        $parser->parse(new LiteralScope(), $scope, $lexer);
     }
 
     public function testErrorNested(): void
@@ -55,7 +55,7 @@ class UnicodeTest extends TestCase
         $this->expectException(RegexException::class);
         $this->expectExceptionMessage('Nesting hex value ranges is not allowed');
 
-        $parser->parse($scope, $scope, $lexer);
+        $parser->parse(new LiteralScope(), $scope, $lexer);
     }
 
     public function testErrorUnclosed(): void
@@ -70,7 +70,7 @@ class UnicodeTest extends TestCase
         $this->expectException(RegexException::class);
         $this->expectExceptionMessage('Closing quantifier token `}` not found');
 
-        $parser->parse($scope, $scope, $lexer);
+        $parser->parse(new LiteralScope(), $scope, $lexer);
     }
 
     public function testErrorEmptyToken(): void
@@ -85,7 +85,7 @@ class UnicodeTest extends TestCase
         $this->expectException(RegexException::class);
         $this->expectExceptionMessage('No hex number found inside the range');
 
-        $parser->parse($scope, $scope, $lexer);
+        $parser->parse(new LiteralScope(), $scope, $lexer);
     }
 
     public function testsExampleA(): void
@@ -93,7 +93,7 @@ class UnicodeTest extends TestCase
         $lexer = new Lexer('\X{FA24}');
         $scope = new Scope();
         $parser = new Unicode();
-        $head = new LiteralScope('lit1', $scope);
+        $head = new LiteralScope('lit1');
 
         $lexer->moveNext();
         $lexer->moveNext();
@@ -110,7 +110,7 @@ class UnicodeTest extends TestCase
         $lexer = new Lexer('\x{64');
         $scope = new Scope();
         $parser = new Unicode();
-        $head = new LiteralScope('lit1', $scope);
+        $head = new LiteralScope('lit1');
 
         $lexer->moveNext();
         $lexer->moveNext();
@@ -126,7 +126,7 @@ class UnicodeTest extends TestCase
         $lexer = new Lexer('\x64');
         $scope = new Scope();
         $parser = new Unicode();
-        $head = new LiteralScope('lit1', $scope);
+        $head = new LiteralScope('lit1');
 
         $lexer->moveNext();
         $lexer->moveNext();
