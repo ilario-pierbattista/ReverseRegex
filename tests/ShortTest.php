@@ -17,7 +17,7 @@ class ShortTest extends TestCase
         $lexer = new Lexer('\d');
         $scope = new Scope();
         $parser = new Short();
-        $head = new LiteralScope('lit1', $scope);
+        $head = new LiteralScope('lit1');
 
         $lexer->moveNext();
         $lexer->moveNext();
@@ -36,7 +36,7 @@ class ShortTest extends TestCase
         $lexer = new Lexer('\D');
         $scope = new Scope();
         $parser = new Short();
-        $head = new LiteralScope('lit1', $scope);
+        $head = new LiteralScope('lit1');
 
         $lexer->moveNext();
         $lexer->moveNext();
@@ -55,7 +55,7 @@ class ShortTest extends TestCase
         $lexer = new Lexer('\s');
         $scope = new Scope();
         $parser = new Short();
-        $head = new LiteralScope('lit1', $scope);
+        $head = new LiteralScope('lit1');
 
         $lexer->moveNext();
         $lexer->moveNext();
@@ -74,7 +74,7 @@ class ShortTest extends TestCase
         $lexer = new Lexer('\S');
         $scope = new Scope();
         $parser = new Short();
-        $head = new LiteralScope('lit1', $scope);
+        $head = new LiteralScope('lit1');
 
         $lexer->moveNext();
         $lexer->moveNext();
@@ -93,7 +93,7 @@ class ShortTest extends TestCase
         $lexer = new Lexer('\w');
         $scope = new Scope();
         $parser = new Short();
-        $head = new LiteralScope('lit1', $scope);
+        $head = new LiteralScope('lit1');
 
         $lexer->moveNext();
         $lexer->moveNext();
@@ -112,7 +112,7 @@ class ShortTest extends TestCase
         $lexer = new Lexer('\W');
         $scope = new Scope();
         $parser = new Short();
-        $head = new LiteralScope('lit1', $scope);
+        $head = new LiteralScope('lit1');
 
         $lexer->moveNext();
         $lexer->moveNext();
@@ -131,7 +131,7 @@ class ShortTest extends TestCase
         $lexer = new Lexer('.');
         $scope = new Scope();
         $parser = new Short();
-        $head = new LiteralScope('lit1', $scope);
+        $head = new LiteralScope('lit1');
 
         $lexer->moveNext();
 
