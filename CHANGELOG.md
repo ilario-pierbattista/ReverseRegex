@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Internal
+- CI: the Composer cache of the code style and static analysis jobs is now keyed on `composer.json`
+- CONTRIBUTING updated for PHP 8.6
 - CI: the test matrix now covers PHP 8.1 and 8.6, and coverage runs on 8.6 (8.6 replaces 8.5)
 - Docker/Makefile: PHP 8.6 available for local runs (e.g. `make test PHP=8.6`)
 
